@@ -1,98 +1,339 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="es-MX">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Resuelve 360 Digital · Herramientas digitales para tu negocio</title>
-<meta name="description" content="Automatizaciones e integraciones por API para pymes en México. Atención por WhatsApp y redes, bandeja unificada, Mercado Libre y envíos conectados.">
+<title>Resuelve 360 Digital · Automatizaciones e integraciones por API</title>
+<meta name="description" content="Automatizamos tus ventas y atención en WhatsApp, Facebook y Mercado Libre, y conectamos tu tienda con paqueterías por API. Hecho en México.">
+<meta name="theme-color" content="#05070f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{--a:#0f766e;--a2:#14b8a6;--t:#0f172a;--m:#475569;--f:#f8fafc;--b:#e2e8f0}
-  *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);line-height:1.5}
-  a{color:inherit}.w{max-width:1080px;margin:0 auto;padding:0 20px}
-  header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--b);z-index:2}
-  header .w{display:flex;justify-content:space-between;align-items:center;min-height:60px;gap:12px;padding-block:8px}
-  .logo{font-weight:800;font-size:20px;color:var(--a)}
-  .btn{display:inline-block;background:var(--a);color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600}
-  .btn.s{padding:8px 14px}.btn.o{background:#fff;color:var(--a);border:2px solid var(--a)}
-  .hero{background:linear-gradient(135deg,#ecfeff,#f0fdfa);padding:70px 0}
-  .hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 16px}
-  .hero p{font-size:19px;color:var(--m);max-width:640px;margin:0 0 28px}
-  section{padding:60px 0}h2{font-size:30px;margin:0 0 8px}.sub{color:var(--m);margin:0 0 32px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
-  .card{border:1px solid var(--b);border-radius:14px;padding:22px;background:#fff;display:flex;flex-direction:column}
-  .card .i{font-size:30px}.card h3{margin:8px 0 6px;font-size:19px}.card p{color:var(--m);margin:0 0 12px}
-  .card ul{margin:0 0 16px;padding-left:18px;color:var(--m);font-size:15px}.card .btn{margin-top:auto;text-align:center}
-  .gris{background:var(--f)}.pasos{counter-reset:p}.pasos .card h3:before{counter-increment:p;content:counter(p) ". ";color:var(--a2)}
-  details{border-bottom:1px solid var(--b);padding:14px 0}summary{font-weight:600;cursor:pointer}details p{color:var(--m)}
-  .cta{background:var(--a);color:#fff;text-align:center}.cta p{opacity:.9}.cta .btn{background:#fff;color:var(--a)}
-  footer{padding:24px 0 84px;color:var(--m);font-size:14px;text-align:center}
-  .wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;border-radius:99px;padding:14px 18px;font-weight:700;text-decoration:none;box-shadow:0 6px 20px #0003}
+:root{
+  --bg:#05070f;--panel:rgba(255,255,255,.04);--line:rgba(148,163,255,.14);
+  --t:#e8ecff;--m:#94a0c4;--c1:#22d3ee;--c2:#8b5cf6;--c3:#34d399;--hot:#f472b6;
+  --grad:linear-gradient(100deg,var(--c1),var(--c2) 55%,var(--hot));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(600px 400px at 85% 10%,rgba(139,92,246,.22),transparent 70%),
+   radial-gradient(500px 380px at 5% 30%,rgba(34,211,238,.16),transparent 70%),
+   radial-gradient(600px 500px at 50% 110%,rgba(244,114,182,.10),transparent 70%),var(--bg)}
+.bgfx:after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.35;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%)}
+
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(5,7,15,.6);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px "Space Grotesk",sans-serif}
+.logo small{font:500 11px "JetBrains Mono",monospace;color:var(--c1);border:1px solid rgba(34,211,238,.4);padding:2px 6px;border-radius:6px;letter-spacing:.08em}
+nav.links{display:flex;gap:26px;color:var(--m);font-size:14px}
+nav.links a:hover{color:var(--t)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:13px 22px;border-radius:12px;transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn.p{background:var(--grad);color:#05070f;box-shadow:0 8px 30px -8px rgba(139,92,246,.7)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 40px -8px rgba(34,211,238,.7)}
+.btn.g{border:1px solid var(--line);background:var(--panel);color:var(--t)}
+.btn.g:hover{border-color:rgba(34,211,238,.5)}
+.btn.s{padding:9px 16px;font-size:14px}
+
+.hero{padding:84px 0 60px}
+.hero .w{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font:500 12px "JetBrains Mono",monospace;color:var(--c1);background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.25);padding:6px 12px;border-radius:99px;margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--c3);box-shadow:0 0 10px var(--c3);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+.hero h1{font-size:clamp(38px,5.6vw,66px);line-height:1.02;margin-bottom:22px}
+.hero p.lead{font-size:19px;color:var(--m);max-width:560px;margin:0 0 32px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;margin-top:34px;color:var(--m);font-size:13px;flex-wrap:wrap}
+.trust b{color:var(--t);font-family:"Space Grotesk";font-size:15px}
+
+.hub{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto}
+.hub svg{width:100%;height:100%;overflow:visible}
+.flow{stroke-dasharray:4 10;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.orbit{transform-origin:260px 260px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.node rect{fill:#0d1328;stroke:rgba(148,163,255,.35)}
+.node text{fill:var(--t);font:500 13px Inter,sans-serif}
+.core{filter:drop-shadow(0 0 30px rgba(139,92,246,.8))}
+
+.strip{border-block:1px solid var(--line);background:rgba(255,255,255,.02);overflow:hidden;padding:18px 0}
+.track{display:flex;gap:44px;width:max-content;animation:mq 35s linear infinite;color:var(--m);font:500 15px "Space Grotesk"}
+.track span:before{content:"◆";color:var(--c2);margin-right:12px;font-size:10px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:96px 0}
+.kick{font:500 12px "JetBrains Mono",monospace;color:var(--c1);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.sec-h{max-width:680px;margin-bottom:48px}
+.sec-h h2,.h2{font-size:clamp(30px,4vw,46px);line-height:1.08;margin-bottom:14px}
+.sec-h p,.sub{color:var(--m);font-size:18px;margin:0}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:28px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.card:hover{border-color:rgba(139,92,246,.5);transform:translateY(-3px)}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3)}
+.ico svg{width:22px;height:22px;stroke:var(--c1);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico.v{background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.4)}.ico.v svg{stroke:#a78bfa}
+.ico.g{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.35)}.ico.g svg{stroke:var(--c3)}
+.ico.h{background:rgba(244,114,182,.1);border-color:rgba(244,114,182,.35)}.ico.h svg{stroke:var(--hot)}
+.card h3{font-size:22px;margin-bottom:10px}
+.card p{color:var(--m);margin:0 0 18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.tags li{font:500 12px "JetBrains Mono",monospace;color:#c7cff5;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:4px 10px;border-radius:8px}
+.card .more{margin-top:auto;color:var(--c1);font-weight:600;font-size:15px}
+.card .more:after{content:" →"}
+.soon{position:absolute;top:22px;right:22px;font:500 11px "JetBrains Mono";color:var(--hot);border:1px solid rgba(244,114,182,.4);padding:3px 8px;border-radius:6px}
+
+.api{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.code{background:#070b18;border:1px solid var(--line);border-radius:14px;font:13px/1.7 "JetBrains Mono",monospace;overflow:hidden;box-shadow:0 30px 60px -30px rgba(34,211,238,.4);min-width:0}
+.code .bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:center;color:var(--m);font-size:12px}
+.code .bar i{width:10px;height:10px;border-radius:50%}
+.code .bar i:nth-child(1){background:#f87171}.code .bar i:nth-child(2){background:#fbbf24}.code .bar i:nth-child(3){background:#34d399}
+.code .bar span{margin-left:10px}
+.code pre{margin:0;padding:18px;overflow-x:auto;color:#c7cff5}
+.k{color:#a78bfa}.s{color:#34d399}.n{color:#fbbf24}.c{color:#5b678f}.u{color:var(--c1)}
+
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.steps:before{content:"";position:absolute;top:34px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,var(--c1),var(--c2),var(--hot),transparent);opacity:.5}
+.step{text-align:center;position:relative}
+.step .dot{width:68px;height:68px;margin:0 auto 16px;border-radius:18px;display:grid;place-items:center;background:#0d1328;border:1px solid var(--line);font:600 13px "JetBrains Mono";color:var(--c1);position:relative;z-index:1;transition:box-shadow .4s,border-color .4s}
+.step.on .dot{border-color:var(--c1);box-shadow:0 0 0 4px rgba(34,211,238,.12),0 0 30px rgba(34,211,238,.45)}
+.step h3{font-size:16px;margin-bottom:6px}
+.step p{color:var(--m);font-size:14px;margin:0}
+
+.proc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.num{font:700 44px "Space Grotesk";line-height:1;margin-bottom:14px}
+
+.faq{max-width:820px}
+details{border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px;background:var(--panel)}
+summary{cursor:pointer;font:600 17px "Space Grotesk";list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--c1);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--m);margin:12px 0 0}
+
+.final{position:relative;border-radius:28px;padding:72px 28px;text-align:center;overflow:hidden;border:1px solid rgba(139,92,246,.4);
+  background:radial-gradient(600px 300px at 50% 0%,rgba(139,92,246,.35),transparent 70%),radial-gradient(500px 300px at 50% 120%,rgba(34,211,238,.25),transparent 70%),#0a0f1f}
+.final h2{font-size:clamp(30px,4.4vw,52px);margin-bottom:16px}
+.final p{color:var(--m);font-size:18px;max-width:560px;margin:0 auto 30px}
+
+footer{padding:40px 0 100px;color:var(--m);font-size:14px;border-top:1px solid var(--line)}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a:hover{color:var(--t)}
+.wa{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;align-items:center;gap:8px;background:#25d366;color:#04210f;border-radius:99px;padding:14px 20px;font-weight:700;box-shadow:0 10px 30px -6px rgba(37,211,102,.6)}
+.wa svg{width:20px;height:20px}
+
+.hero .w>*,.api>*,.bento>*,.proc>*,.steps>*{min-width:0}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hero .w,.api{grid-template-columns:1fr}
+  .hub{max-width:420px}
+  nav.links{display:none}
+  .bento{grid-template-columns:1fr 1fr}.c2,.c3,.c4{grid-column:span 2}
+  .steps{grid-template-columns:1fr;gap:22px}.steps:before{display:none}
+  .step{display:grid;grid-template-columns:68px 1fr;gap:16px;text-align:left;align-items:center}.step .dot{margin:0}
+  .proc{grid-template-columns:1fr}
+  section{padding:72px 0}
+}
+@media (max-width:560px){.hero{padding:48px 0 36px}.trust{gap:14px}.card{padding:22px}.header-cta{display:none}.btn{white-space:normal}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header><div class="w"><span class="logo">Resuelve 360 Digital</span><a class="btn s" data-wa href="#">Cotiza por WhatsApp</a></div></header>
+<div class="bgfx" aria-hidden="true"></div>
 
-<div class="hero"><div class="w">
-  <h1>Automatiza tu atención, pedidos y envíos</h1>
-  <p>Conectamos los canales de atención, las tiendas y las hojas que ya usa tu negocio para reducir la captura manual y dar seguimiento a cada pedido.</p>
-  <a class="btn" data-wa href="#">Cuéntanos qué necesitas</a> &nbsp; <a class="btn o" href="#servicios">Ver servicios</a>
+<header><div class="w">
+  <a class="logo" href="#">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".6" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><circle cx="16" cy="16" r="12" fill="none" stroke="url(#lg)" stroke-width="3" stroke-dasharray="60 16" stroke-linecap="round"/><circle cx="16" cy="16" r="4" fill="url(#lg)"/></svg>
+    Resuelve 360 <small>DIGITAL</small>
+  </a>
+  <nav class="links"><a href="#servicios">Servicios</a><a href="#api">Integraciones API</a><a href="#flujo">Cómo funciona</a><a href="#faq">Preguntas</a></nav>
+  <a class="btn p s header-cta" data-wa href="#">Cotiza gratis</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="w">
+  <div>
+    <span class="pill"><i></i>Automatización · APIs · Bots</span>
+    <h1>Tu negocio <span class="grad">conectado</span> y trabajando en automático.</h1>
+    <p class="lead">Unimos WhatsApp, Facebook, Mercado Libre, tu tienda, tu paquetería y cualquier sistema que uses en un solo flujo, y si algo no tiene API, se la creamos. Menos captura a mano, respuestas al instante y cada pedido con seguimiento.</p>
+    <div class="ctas">
+      <a class="btn p" data-wa href="#">Cuéntanos qué quieres automatizar</a>
+      <a class="btn g" href="#servicios">Ver servicios</a>
+    </div>
+    <div class="trust">
+      <span><b>24/7</b> respuestas automáticas</span>
+      <span><b>API</b> con lo que sea</span>
+      <span><b>MXN</b> precio cerrado</span>
+    </div>
+  </div>
+
+  <div class="hub" aria-hidden="true">
+    <svg viewBox="0 0 520 520">
+      <defs>
+        <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".6" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+        <radialGradient id="rg"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".45"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="260" cy="260" r="200" fill="none" stroke="rgba(148,163,255,.15)"/>
+      <circle cx="260" cy="260" r="130" fill="none" stroke="rgba(148,163,255,.12)" stroke-dasharray="3 7"/>
+      <g class="orbit"><circle cx="460" cy="260" r="4" fill="#22d3ee"/><circle cx="60" cy="260" r="3" fill="#f472b6"/><circle cx="260" cy="130" r="3" fill="#8b5cf6"/></g>
+      <g stroke="url(#gl)" stroke-width="2" fill="none">
+        <path class="flow" d="M260 260 L260 70"/><path class="flow" d="M260 260 L425 165"/><path class="flow" d="M260 260 L425 355"/>
+        <path class="flow" d="M260 260 L260 450"/><path class="flow" d="M260 260 L95 355"/><path class="flow" d="M260 260 L95 165"/>
+      </g>
+      <circle cx="260" cy="260" r="110" fill="url(#rg)"/>
+      <g class="core"><circle cx="260" cy="260" r="54" fill="#0d1328" stroke="url(#gl)" stroke-width="2.5"/>
+        <text x="260" y="256" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#e8ecff">R360</text>
+        <text x="260" y="276" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#22d3ee">API HUB</text></g>
+      <g class="node"><rect x="200" y="48" width="120" height="40" rx="12"/><text x="260" y="73" text-anchor="middle">WhatsApp</text></g>
+      <g class="node"><rect x="362" y="145" width="126" height="40" rx="12"/><text x="425" y="170" text-anchor="middle">Messenger</text></g>
+      <g class="node"><rect x="362" y="335" width="126" height="40" rx="12"/><text x="425" y="360" text-anchor="middle">Paqueterías</text></g>
+      <g class="node"><rect x="195" y="430" width="130" height="40" rx="12"/><text x="260" y="455" text-anchor="middle">Mercado Libre</text></g>
+      <g class="node"><rect x="32" y="335" width="126" height="40" rx="12"/><text x="95" y="360" text-anchor="middle">Tu sistema / ERP</text></g>
+      <g class="node"><rect x="32" y="145" width="126" height="40" rx="12"/><text x="95" y="170" text-anchor="middle">Marketplace</text></g>
+    </svg>
+  </div>
+</div></section>
+
+<div class="strip" aria-label="Plataformas que conectamos"><div class="track">
+  <span>WhatsApp Business</span><span>Messenger</span><span>Instagram</span><span>Facebook Marketplace</span><span>Mercado Libre</span><span>Shopify</span><span>WooCommerce</span><span>Google Sheets</span><span>Paqueterías</span><span>ERPs y CRMs</span><span>Robots web</span><span>Webhooks</span><span>REST APIs</span>
+  <span aria-hidden="true">WhatsApp Business</span><span aria-hidden="true">Messenger</span><span aria-hidden="true">Instagram</span><span aria-hidden="true">Facebook Marketplace</span><span aria-hidden="true">Mercado Libre</span><span aria-hidden="true">Shopify</span><span aria-hidden="true">WooCommerce</span><span aria-hidden="true">Google Sheets</span><span aria-hidden="true">Paqueterías</span><span aria-hidden="true">ERPs y CRMs</span><span aria-hidden="true">Robots web</span><span aria-hidden="true">Webhooks</span><span aria-hidden="true">REST APIs</span>
 </div></div>
 
 <section id="servicios"><div class="w">
-  <h2>Lo que podemos hacer por ti</h2>
-  <div class="grid">
-    <article class="card">
-      <h3>Bandeja Básico</h3>
-      <p>En preparación. Reúne WhatsApp Business, Messenger de página e Instagram en un panel para hasta 2 usuarios, con respuestas rápidas y asignación de conversaciones.</p>
-      <a class="btn" data-wa data-msg="Hola, me interesa Bandeja Básico de Resuelve 360 Digital." href="#">Consultar servicio</a>
+  <div class="sec-h rv"><div class="kick">// Servicios</div><h2>Lo que <span class="grad">automatizamos</span> por ti</h2><p>Empezamos por lo que más tiempo te quita. Cada solución se prueba contigo antes de entregarse.</p></div>
+  <div class="bento">
+    <article class="card c4 rv">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.9A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 14h4"/></svg></div>
+      <h3>Ventas automáticas en WhatsApp y Facebook</h3>
+      <p>Un asistente contesta precios, disponibilidad y dudas frecuentes al momento, toma el pedido y avisa a tu equipo solo cuando hace falta una persona.</p>
+      <ul class="tags"><li>Respuestas 24/7</li><li>Catálogo</li><li>Seguimiento</li><li>Marketplace</li></ul>
+      <a class="more" data-wa data-msg="Hola, me interesa automatizar mis ventas en WhatsApp y Facebook." href="#">Quiero automatizar mis ventas</a>
     </article>
-    <article class="card">
-      <h3>Bandeja Negocio</h3>
-      <p>En preparación. Amplía Bandeja a 5 usuarios y contempla la gestión de publicaciones de una página de Facebook, sujeta a prueba y permisos.</p>
-      <a class="btn" data-wa data-msg="Hola, me interesa Bandeja Negocio de Resuelve 360 Digital." href="#">Consultar servicio</a>
+    <article class="card c2 rv">
+      <span class="soon">PRÓXIMAMENTE</span>
+      <div class="ico v"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></div>
+      <h3>Bandeja unificada</h3>
+      <p>WhatsApp, Messenger e Instagram en un panel. Varios usuarios, chats asignados y etiquetas.</p>
+      <a class="more" data-wa data-msg="Hola, me interesa la Bandeja unificada de Resuelve 360 Digital." href="#">Apartar mi lugar</a>
     </article>
-    <article class="card">
-      <h3>Atención y seguimiento</h3>
-      <p>Piloto para un canal y un catálogo. Configuramos respuestas frecuentes, consulta de productos y seguimiento autorizado. Tu equipo atiende las excepciones de precio, inventario o entrega.</p>
-      <a class="btn" data-wa data-msg="Hola, me interesa Atención y seguimiento de Resuelve 360 Digital." href="#">Consultar servicio</a>
+    <article class="card c2 rv">
+      <div class="ico g"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></div>
+      <h3>Integraciones por API</h3>
+      <p>Conectamos tu negocio con cualquier sistema: paqueterías, tiendas, ERPs, CRMs, bancos o tu propio software. Si tiene API, lo investigamos y lo conectamos.</p>
+      <a class="more" href="#api">Ver cómo funciona</a>
     </article>
-    <article class="card">
-      <h3>Envíos conectados por API</h3>
-      <p>Conectamos Google Sheets, WooCommerce, Shopify u otro sistema con la API pública de envia.com u otra paquetería compatible. Cotiza, genera guías tras confirmar y consulta el rastreo desde tu operación.</p>
-      <a class="btn" data-wa data-msg="Hola, me interesa Envíos conectados por API de Resuelve 360 Digital." href="#">Consultar servicio</a>
+    <article class="card c4 rv">
+      <span class="soon">A LA MEDIDA</span>
+      <div class="ico v"><svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></div>
+      <h3>Creamos la API que no existe</h3>
+      <p>¿El portal de tu paquetería, proveedor o banco no tiene API? Construimos un robot que entra a la página y hace el trabajo por ti (capturar, descargar, consultar, generar), y lo dejamos listo para lanzarse con una simple llamada API desde tu sistema.</p>
+      <ul class="tags"><li>Robots web</li><li>Tu propia API</li><li>Webhooks</li><li>Tareas programadas</li></ul>
+      <a class="more" data-wa data-msg="Hola, necesito automatizar una página que no tiene API." href="#">Tengo una página que automatizar</a>
     </article>
-    <article class="card">
+    <article class="card c3 rv">
+      <div class="ico h"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
       <h3>Mercado Libre</h3>
-      <p>Integramos un flujo inicial para preguntas, conciliación de inventario o llegadas. Revisamos primero el acceso y los datos de tu cuenta.</p>
-      <a class="btn" data-wa data-msg="Hola, me interesa Mercado Libre de Resuelve 360 Digital." href="#">Consultar servicio</a>
+      <p>Preguntas, inventario y llegadas de compras conectados a tu control, sin copiar y pegar.</p>
+      <a class="more" data-wa data-msg="Hola, me interesa automatizar Mercado Libre." href="#">Consultar</a>
+    </article>
+    <article class="card c3 rv">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></div>
+      <h3>Reportes y control</h3>
+      <p>Tus ventas, pedidos y envíos en una hoja o tablero que se llena solo.</p>
+      <a class="more" data-wa data-msg="Hola, me interesa un tablero de ventas automático." href="#">Consultar</a>
     </article>
   </div>
 </div></section>
 
-<section class="gris"><div class="w pasos">
-  <h2>Cómo trabajamos</h2>
-  <div class="grid">
-    <div class="card"><h3>Nos cuentas</h3><p>Por WhatsApp nos dices qué te quita tiempo o qué quieres vender mejor.</p></div>
-    <div class="card"><h3>Te cotizamos</h3><p>Precio cerrado en pesos y fecha de entrega, antes de empezar.</p></div>
-    <div class="card"><h3>Lo dejamos funcionando</h3><p>Probamos el flujo contigo y te enseñamos a usarlo.</p></div>
+<section id="api" style="padding-top:20px"><div class="w api">
+  <div class="rv">
+    <div class="kick">// Integraciones API</div>
+    <h2 class="h2">Si existe, lo conectamos. <span class="grad">Si no, lo creamos.</span></h2>
+    <p class="sub">Investigamos el sistema que usas y lo conectamos como lo necesites: tienda, hoja, paquetería (envia.com u otra), ERP o CRM. Y cuando un portal no tiene API, le construimos una: un robot que entra a la página y hace la tarea, activado con una llamada desde tu sistema.</p>
+    <ul class="tags" style="margin-top:22px"><li>Cualquier API REST</li><li>Robots web</li><li>Webhooks</li><li>Tareas programadas</li></ul>
+    <a class="btn p" data-wa data-msg="Hola, quiero conectar mis sistemas por API." href="#">Cuéntanos qué quieres conectar</a>
+  </div>
+  <div class="code rv" aria-label="Ejemplo de integración">
+    <div class="bar"><i></i><i></i><i></i><span>pedido-nuevo.js · ejemplo</span></div>
+<pre><span class="c">// Entra un pedido en tu tienda → se cotiza solo</span>
+<span class="k">const</span> pedido = <span class="k">await</span> tienda.<span class="u">pedidoNuevo</span>();
+
+<span class="k">const</span> opciones = <span class="k">await</span> paqueteria.<span class="u">cotizar</span>({
+  origen:  { cp: <span class="s">"64000"</span> },
+  destino: { cp: pedido.cp },
+  paquete: { peso: <span class="n">2.5</span>, largo: <span class="n">30</span>, ancho: <span class="n">20</span>, alto: <span class="n">15</span> }
+});
+
+<span class="k">const</span> guia = <span class="k">await</span> paqueteria.<span class="u">generarGuia</span>(opciones.<span class="u">masBarata</span>);
+<span class="k">await</span> whatsapp.<span class="u">enviar</span>(pedido.cliente,
+  <span class="s">`Tu pedido va en camino 🚚 ${guia.rastreo}`</span>);
+
+<span class="c">// ¿El portal no tiene API? Le creamos una:</span>
+<span class="c">// un robot entra a la página y hace la tarea</span>
+<span class="k">await</span> fetch(<span class="s">"https://api.tunegocio.mx/robot/recoleccion"</span>,
+  { method: <span class="s">"POST"</span>, body: JSON.<span class="u">stringify</span>({ guia: guia.numero }) });</pre>
   </div>
 </div></section>
 
-<section><div class="w">
-  <h2>Preguntas frecuentes</h2>
-  <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que necesites. Te damos precio cerrado antes de empezar; la cotización no cuesta.</p></details>
-  <details><summary>¿Tengo que cambiar mi número de WhatsApp?</summary><p>Si tu cuenta admite coexistencia mediante la conexión oficial, puedes conservar tu número y seguir usando la app.</p></details>
-  <details><summary>¿Necesito saber de computación?</summary><p>No. Te lo dejamos listo y te explicamos paso a paso.</p></details>
+<section id="flujo"><div class="w">
+  <div class="sec-h rv"><div class="kick">// Flujo automático</div><h2>De “¿precio?” a <span class="grad">entregado</span>, sin capturar nada</h2><p>Así se ve una venta cuando todo está conectado.</p></div>
+  <div class="steps rv">
+    <div class="step"><div class="dot">01</div><div><h3>Te escriben</h3><p>WhatsApp, Messenger o Marketplace</p></div></div>
+    <div class="step"><div class="dot">02</div><div><h3>Responde al instante</h3><p>Precio, existencia y dudas</p></div></div>
+    <div class="step"><div class="dot">03</div><div><h3>Pedido registrado</h3><p>En tu hoja o sistema</p></div></div>
+    <div class="step"><div class="dot">04</div><div><h3>Guía generada</h3><p>La mejor paquetería por API</p></div></div>
+    <div class="step"><div class="dot">05</div><div><h3>Cliente informado</h3><p>Rastreo directo a su chat</p></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="w">
+  <div class="sec-h rv"><div class="kick">// Cómo trabajamos</div><h2>Funcionando en días, no en meses</h2></div>
+  <div class="proc">
+    <div class="card rv"><div class="num grad">01</div><h3>Nos cuentas</h3><p>Por WhatsApp nos dices qué te quita tiempo o qué quieres vender mejor.</p></div>
+    <div class="card rv"><div class="num grad">02</div><h3>Te cotizamos</h3><p>Precio cerrado en pesos y fecha de entrega, antes de empezar. La cotización no cuesta.</p></div>
+    <div class="card rv"><div class="num grad">03</div><h3>Lo dejamos corriendo</h3><p>Lo probamos contigo con casos reales y te enseñamos a usarlo.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:20px"><div class="w faq">
+  <div class="sec-h rv"><div class="kick">// Preguntas</div><h2>Preguntas frecuentes</h2></div>
+  <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que necesites. Te damos precio cerrado antes de empezar y la cotización no cuesta.</p></details>
+  <details><summary>¿Tengo que cambiar mi número de WhatsApp?</summary><p>No. Si tu cuenta admite la conexión oficial con coexistencia, conservas tu número y sigues usando la app del celular.</p></details>
+  <details><summary>¿Necesito saber programar?</summary><p>No. Nosotros hacemos la parte técnica, te lo dejamos listo y te explicamos paso a paso.</p></details>
+  <details><summary>¿Con qué sistemas se pueden conectar?</summary><p>Con casi cualquiera: paqueterías (envia.com y otras), tiendas en línea, hojas de cálculo, ERPs, CRMs o tu propio software. Investigamos su API y lo conectamos como lo necesites.</p></details>
+  <details><summary>¿Y si la página que uso no tiene API?</summary><p>Creamos un robot que entra a la página con tu cuenta y hace la tarea (capturar, consultar, descargar, generar). Lo dejamos listo para que tu sistema lo active con una llamada API o en un horario.</p></details>
   <details><summary>¿Dan factura?</summary><p>Pregúntanos por WhatsApp.</p></details>
 </div></section>
 
-<section class="cta"><div class="w">
-  <h2>¿Qué te gustaría resolver primero?</h2>
-  <a class="btn" data-wa href="#">Escribir por WhatsApp</a>
+<section style="padding-top:20px"><div class="w">
+  <div class="final rv">
+    <h2>¿Qué quieres <span class="grad">dejar de hacer a mano</span>?</h2>
+    <p>Escríbenos y te decimos cómo automatizarlo y cuánto cuesta.</p>
+    <a class="btn p" data-wa href="#">Escribir por WhatsApp</a>
+  </div>
 </div></section>
+</main>
 
-<footer><span>Resuelve 360 Digital</span> · México · <a href="hogar.html">Resuelve 360 Hogar</a></footer>
-<a class="wa" data-wa href="#">WhatsApp</a>
+<footer><div class="w">
+  <span>© <span id="y">2026</span> Resuelve 360 Digital · Hecho en México</span>
+  <a href="hogar.html">Resuelve 360 Hogar</a>
+</div></footer>
+
+<a class="wa" data-wa href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp</a>
 
 <script>
 const WHATSAPP = "5218112104861"; // por lo pronto el mismo de Reventa (Joel, 12 dic)
@@ -102,6 +343,18 @@ document.querySelectorAll("[data-wa]").forEach(a => {
   a.target = "_blank";
   a.rel = "noopener";
 });
+document.getElementById("y").textContent = new Date().getFullYear();
+const rv = document.querySelectorAll(".rv");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  rv.forEach(el => io.observe(el));
+} else rv.forEach(el => el.classList.add("in"));
+const st = [...document.querySelectorAll(".step")]; let k = 0;
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
+  st.forEach((s, i) => s.classList.toggle("on", i === k)); k = (k + 1) % st.length;
+}, 1400);
 </script>
 </body>
 </html>
